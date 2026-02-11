@@ -4,7 +4,7 @@ namespace Web.API
 {
     public class CustomerDataStore
     {
-        public List<CustomerDto> Customers { get; set; }
+        public List<CustomerDto> Customers { get; private set; }
 
         public static CustomerDataStore Current { get; } = new CustomerDataStore();
 
