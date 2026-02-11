@@ -17,7 +17,7 @@ namespace Web.API.Controllers
         [HttpGet]
         public ActionResult GetCustomers()
         {
-            return Ok(CustomerDataStore.Current.Customers);
+            return Ok(_customerRepository.GetAll());
         }
 
         [HttpGet("{id}")]
