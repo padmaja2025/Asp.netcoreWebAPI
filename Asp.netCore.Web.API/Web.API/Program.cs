@@ -1,5 +1,6 @@
 
 using Microsoft.AspNetCore.StaticFiles;
+using Web.API.Repositories;
 
 namespace Web.API
 {
@@ -35,6 +36,7 @@ namespace Web.API
             builder.Services.AddSwaggerGen();
 
             builder.Services.AddSingleton<FileExtensionContentTypeProvider>();
+            builder.Services.AddSingleton<ICustomerRepository, CustomerRepository>();
 
             var app = builder.Build();
 
@@ -46,6 +48,8 @@ namespace Web.API
             }
 
             app.UseHttpsRedirection();
+
+            app.UseStaticFiles();
 
             app.UseAuthorization();
 
